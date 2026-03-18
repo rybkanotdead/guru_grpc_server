@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package imageservice;
+
+service ImageService {
+    // Get single image by ID
+    rpc GetImage(ImageIdRequest) returns (ImageData) {}
+
+    // Upload single image
+    rpc UploadImage(ImageUploadRequest) returns (ImageData) {}
+
+    // Stream random images to client
+    rpc GetRandomImages(RandomImagesRequest) returns (stream ImageData) {}
+
+    // Client streams multiple images for batch upload
+    rpc BatchUploadImages(stream ImageUploadRequest) returns (BatchUploadResult) {}
+}
+
+message ImageIdRequest {
+    string image_id = 1;
+}
+
+message RandomImagesRequest {
+    uint32 limit = 1;
+}
+
+message ImageUploadRequest {
+    string title = 1;
+    bytes image_data = 2;
+}
+
+message ImageData {
+    string image_id = 1;
+    string title = 2;
+    google.protobuf.Timestamp created_at = 3;
+    bytes image_data = 4;
+}
+
+message BatchUploadResult {
+    bool is_successful = 1;
+    string status_message = 2;
+    repeated string image_ids = 3;
+}

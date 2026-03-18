@@ -1,0 +1,15 @@
+[project]
+name = "image-grpc-server"
+version = "1.0.0"
+description = "gRPC server for image management with streaming support"
+requires-python = ">=3.10"
+dependencies = [
+    "grpcio>=1.68.0",
+    "grpcio-tools>=1.68.0",
+    "grpcio-reflection>=1.68.0",
+    "pydantic>=2.10.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
